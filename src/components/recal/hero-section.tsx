@@ -4,19 +4,9 @@ import { motion } from "framer-motion";
 import heroBanner from "../../hero-banner.png";
 import line from "../../line.svg";
 import { useNotes } from "@/hooks/useNotes";
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.8,
-      ease: [0.21, 0.47, 0.32, 0.98],
-    },
-  }),
-};
+import { 
+  fadeInUp, 
+} from "@/components/recal/animation";
 
 const HeroSection = () => {
   return (

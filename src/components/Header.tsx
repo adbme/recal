@@ -28,7 +28,8 @@ export default function Header() {
 
             <nav className="hidden md:flex items-center gap-1 bg-muted/50 p-1 rounded-full border border-border">
               <NavPill to="/">Focus</NavPill>
-              <NavPill to="/quiz">Train</NavPill>
+              <NavPill to="/quiz">Quiz</NavPill>
+              <NavPill to="/doc">Documentation</NavPill>
             </nav>
           </div>
 
@@ -48,10 +49,7 @@ export default function Header() {
               size="sm"
               className="rounded-full !px-10 !py-5 font-bold hover:scale-105 transition-transform active:scale-95"
             >
-              <Link
-                to="/notes/create"
-                
-              >
+              <Link to="/notes/create">
                 <PlusCircle className="mr-2 h-4 w-4" />
                 New note
               </Link>
