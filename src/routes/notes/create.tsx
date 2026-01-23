@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { motion } from 'framer-motion'
+import { ImagePlus, Save } from 'lucide-react'
 
 export const Route = createFileRoute('/notes/create')({
   component: CreateNote,
@@ -25,25 +26,71 @@ function CreateNote() {
   }
 
   const save = () => {
-    if (!form.title) return alert("Mets un titre au moins !")
+    if (!form.title.trim() || !form.content.trim()) {
+      return alert("Remplis au moins le titre et le contenu pour ton cerveau !")
+    }
+    
     addNote(form)
     navigate({ to: '/' })
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-[140px] p-8 max-w-md mx-auto space-y-4">
-      <h1 className="text-2xl font-bold">Nouvelle Note</h1>
-      <Input placeholder="Titre" onChange={(e) => setForm({...form, title: e.target.value})} />
-      <Textarea placeholder="Contenu de la note..." onChange={(e) => setForm({...form, content: e.target.value})} />
-      
-      <div className="border-2 border-dashed p-4 rounded-lg text-center">
-        <input type="file" accept="image/*" onChange={handleImage} className="hidden" id="img-up" />
-        <label htmlFor="img-up" className="cursor-pointer text-sm">
-          {form.image ? "Image prête ✅" : "Upload une image (Optionnel)"}
-        </label>
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }} 
+      animate={{ opacity: 1, y: 0 }} 
+      className="mt-[140px] p-8 max-w-md mx-auto space-y-6"
+    >
+      <div className="space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight">Nouvelle Note</h1>
+        <p className="text-muted-foreground">Ajoute une information à mémoriser à vie.</p>
       </div>
 
-      <Button onClick={save} className="w-full">Sauvegarder dans mon cerveau</Button>
+      <div className="space-y-4">
+        <Input 
+          placeholder="Titre (ex: Capitale de la France)" 
+          value={form.title}
+          onChange={(e) => setForm({...form, title: e.target.value})} 
+          className="text-lg font-medium"
+        />
+        
+        <Textarea 
+          placeholder="Contenu / Réponse (ex: Paris)" 
+          value={form.content}
+          onChange={(e) => setForm({...form, content: e.target.value})}
+          className="min-h-[150px] resize-none"
+        />
+        
+        <div className="relative group">
+          <input 
+            type="file" 
+            accept="image/*" 
+            onChange={handleImage} 
+            className="hidden" 
+            id="img-up" 
+          />
+          <label 
+            htmlFor="img-up" 
+            className={`flex flex-col items-center justify-center border-2 border-dashed rounded-xl p-6 cursor-pointer transition-colors
+              ${form.image ? "border-primary bg-primary/5" : "border-muted-foreground/20 hover:border-primary/50"}`}
+          >
+            {form.image ? (
+              <div className="space-y-2 text-center">
+                <img src={form.image} alt="Preview" className="w-20 h-20 object-cover mx-auto rounded-lg mb-2" />
+                <p className="text-sm font-medium text-primary">Image prête ✅</p>
+              </div>
+            ) : (
+              <>
+                <ImagePlus className="w-8 h-8 text-muted-foreground mb-2" />
+                <p className="text-sm text-muted-foreground">Ajouter une image illustrative</p>
+              </>
+            )}
+          </label>
+        </div>
+      </div>
+
+      <Button onClick={save} className="w-full h-12 text-lg font-semibold shadow-lg shadow-primary/20">
+        <Save className="mr-2 h-5 w-5" /> Sauvegarder dans mon cerveau
+      </Button>
     </motion.div>
   )
 }
