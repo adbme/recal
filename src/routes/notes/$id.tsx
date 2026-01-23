@@ -3,6 +3,8 @@ import { useNotes } from "@/hooks/useNotes";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar } from "lucide-react";
+import { getReviewStatus } from "@/lib/utils";
+import { Timer, Brain } from "lucide-react";
 
 export const Route = createFileRoute("/notes/$id")({
   component: NoteDetail,
@@ -24,6 +26,8 @@ function NoteDetail() {
       </div>
     );
   }
+
+  const status = getReviewStatus(note.nextReview);
 
   return (
     <motion.div
@@ -52,6 +56,21 @@ function NoteDetail() {
         <div className="flex items-center text-sm text-gray-400">
           <Calendar className="mr-2 h-4 w-4" />
           {new Date(note.createdAt).toLocaleDateString()}
+        </div>
+
+        <div className="flex flex-wrap gap-4 mt-4">
+          <div
+            className={`flex items-center px-3 py-1.5 rounded-full text-sm font-medium ${status.bg} ${status.color}`}
+          >
+            <Timer className="mr-2 h-4 w-4" />
+            Prochaine révision : {status.label}
+          </div>
+
+          <div className="flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary">
+            <Brain className="mr-2 h-4 w-4" />
+            Niveau de maîtrise :{" "}
+            {note.repetition > 0 ? `Phase ${note.repetition}` : "Nouveau"}
+          </div>
         </div>
 
         <div className="prose prose-invert max-w-none mt-8">
