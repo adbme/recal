@@ -47,3 +47,8 @@ const addNote = (noteData: Omit<Note, 'id' | 'createdAt' | 'interval' | 'repetit
 
   return { notes, addNote, updateNote };
 }
+
+export const getNotes = (): Note[] => {
+  const saved = localStorage.getItem('brain-cache-notes');  
+  return saved ? JSON.parse(saved) : [];
+};
