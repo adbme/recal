@@ -9,7 +9,7 @@ type NoteFilters = {
   query?: string;
 };
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_layout/")({
   component: App,
   validateSearch: (search: Record<string, unknown>): NoteFilters => {
     return {
@@ -44,7 +44,7 @@ function App() {
       <HeroSection />
       <div className="px-8 mb-4">
         <input
-          className="border p-2 rounded w-full bg-card"
+          className="border p-2 rounded w-full bg-card mt-4"
           placeholder="Filtrer les notes..."
           value={query || ""}
           onChange={(e) => {

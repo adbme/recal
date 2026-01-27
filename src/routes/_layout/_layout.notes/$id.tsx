@@ -6,7 +6,7 @@ import { ArrowLeft, Calendar } from "lucide-react";
 import { getReviewStatus } from "@/lib/utils";
 import { Timer, Brain } from "lucide-react";
 
-export const Route = createFileRoute("/notes/$id")({
+export const Route = createFileRoute("/_layout/_layout/notes/$id")({
   component: NoteDetail,
 });
 

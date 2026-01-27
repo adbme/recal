@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { ImagePlus, Save } from "lucide-react";
 
-export const Route = createFileRoute("/notes/create")({
+export const Route = createFileRoute("/_layout/_layout/notes/create")({
   component: CreateNote,
 });
 

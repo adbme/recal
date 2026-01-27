@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2, XCircle, Brain } from 'lucide-react'
 
-export const Route = createFileRoute('/quiz')({
+export const Route = createFileRoute('/_layout/quiz')({
   component: QuizComponent,
 })
 

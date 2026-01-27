@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroBanner from "../hero-banner.png";
-import line from "../line.svg";
+import heroBanner from "../../hero-banner.png";
+import line from "../../line.svg";
 import {
   Card,
   CardHeader,
@@ -16,7 +16,7 @@ import {
   cardVariants,
 } from "@/components/recal/animation";
 
-export const Route = createFileRoute("/doc")({
+export const Route = createFileRoute("/_layout/doc")({
   component: RouteComponent,
 });
 
