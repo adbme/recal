@@ -9,122 +9,153 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as QuizRouteImport } from './routes/quiz'
-import { Route as DocRouteImport } from './routes/doc'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as NotesCreateRouteImport } from './routes/notes/create'
-import { Route as NotesIdRouteImport } from './routes/notes/$id'
+import { Route as LayoutRouteImport } from './routes/_layout'
+import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
+import { Route as LayoutQuizRouteImport } from './routes/_layout/quiz'
+import { Route as LayoutDocRouteImport } from './routes/_layout/doc'
+import { Route as LayoutLayoutNotesCreateRouteImport } from './routes/_layout/_layout.notes/create'
+import { Route as LayoutLayoutNotesIdRouteImport } from './routes/_layout/_layout.notes/$id'
 
-const QuizRoute = QuizRouteImport.update({
-  id: '/quiz',
-  path: '/quiz',
+const LayoutRoute = LayoutRouteImport.update({
+  id: '/_layout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocRoute = DocRouteImport.update({
-  id: '/doc',
-  path: '/doc',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndexRoute = IndexRouteImport.update({
+const LayoutIndexRoute = LayoutIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
-const NotesCreateRoute = NotesCreateRouteImport.update({
-  id: '/notes/create',
+const LayoutQuizRoute = LayoutQuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutDocRoute = LayoutDocRouteImport.update({
+  id: '/doc',
+  path: '/doc',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutLayoutNotesCreateRoute = LayoutLayoutNotesCreateRouteImport.update({
+  id: '/_layout/notes/create',
   path: '/notes/create',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
-const NotesIdRoute = NotesIdRouteImport.update({
-  id: '/notes/$id',
+const LayoutLayoutNotesIdRoute = LayoutLayoutNotesIdRouteImport.update({
+  id: '/_layout/notes/$id',
   path: '/notes/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/doc': typeof DocRoute
-  '/quiz': typeof QuizRoute
-  '/notes/$id': typeof NotesIdRoute
-  '/notes/create': typeof NotesCreateRoute
+  '/': typeof LayoutIndexRoute
+  '/doc': typeof LayoutDocRoute
+  '/quiz': typeof LayoutQuizRoute
+  '/notes/$id': typeof LayoutLayoutNotesIdRoute
+  '/notes/create': typeof LayoutLayoutNotesCreateRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/doc': typeof DocRoute
-  '/quiz': typeof QuizRoute
-  '/notes/$id': typeof NotesIdRoute
-  '/notes/create': typeof NotesCreateRoute
+  '/doc': typeof LayoutDocRoute
+  '/quiz': typeof LayoutQuizRoute
+  '/': typeof LayoutIndexRoute
+  '/notes/$id': typeof LayoutLayoutNotesIdRoute
+  '/notes/create': typeof LayoutLayoutNotesCreateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/doc': typeof DocRoute
-  '/quiz': typeof QuizRoute
-  '/notes/$id': typeof NotesIdRoute
-  '/notes/create': typeof NotesCreateRoute
+  '/_layout': typeof LayoutRouteWithChildren
+  '/_layout/doc': typeof LayoutDocRoute
+  '/_layout/quiz': typeof LayoutQuizRoute
+  '/_layout/': typeof LayoutIndexRoute
+  '/_layout/_layout/notes/$id': typeof LayoutLayoutNotesIdRoute
+  '/_layout/_layout/notes/create': typeof LayoutLayoutNotesCreateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/' | '/doc' | '/quiz' | '/notes/$id' | '/notes/create'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/doc' | '/quiz' | '/notes/$id' | '/notes/create'
-  id: '__root__' | '/' | '/doc' | '/quiz' | '/notes/$id' | '/notes/create'
+  to: '/doc' | '/quiz' | '/' | '/notes/$id' | '/notes/create'
+  id:
+    | '__root__'
+    | '/_layout'
+    | '/_layout/doc'
+    | '/_layout/quiz'
+    | '/_layout/'
+    | '/_layout/_layout/notes/$id'
+    | '/_layout/_layout/notes/create'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  DocRoute: typeof DocRoute
-  QuizRoute: typeof QuizRoute
-  NotesIdRoute: typeof NotesIdRoute
-  NotesCreateRoute: typeof NotesCreateRoute
+  LayoutRoute: typeof LayoutRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/quiz': {
-      id: '/quiz'
-      path: '/quiz'
-      fullPath: '/quiz'
-      preLoaderRoute: typeof QuizRouteImport
+    '/_layout': {
+      id: '/_layout'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof LayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/doc': {
-      id: '/doc'
-      path: '/doc'
-      fullPath: '/doc'
-      preLoaderRoute: typeof DocRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/': {
-      id: '/'
+    '/_layout/': {
+      id: '/_layout/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutIndexRouteImport
+      parentRoute: typeof LayoutRoute
     }
-    '/notes/create': {
-      id: '/notes/create'
+    '/_layout/quiz': {
+      id: '/_layout/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof LayoutQuizRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/doc': {
+      id: '/_layout/doc'
+      path: '/doc'
+      fullPath: '/doc'
+      preLoaderRoute: typeof LayoutDocRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/_layout/notes/create': {
+      id: '/_layout/_layout/notes/create'
       path: '/notes/create'
       fullPath: '/notes/create'
-      preLoaderRoute: typeof NotesCreateRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutLayoutNotesCreateRouteImport
+      parentRoute: typeof LayoutRoute
     }
-    '/notes/$id': {
-      id: '/notes/$id'
+    '/_layout/_layout/notes/$id': {
+      id: '/_layout/_layout/notes/$id'
       path: '/notes/$id'
       fullPath: '/notes/$id'
-      preLoaderRoute: typeof NotesIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutLayoutNotesIdRouteImport
+      parentRoute: typeof LayoutRoute
     }
   }
 }
 
+interface LayoutRouteChildren {
+  LayoutDocRoute: typeof LayoutDocRoute
+  LayoutQuizRoute: typeof LayoutQuizRoute
+  LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutLayoutNotesIdRoute: typeof LayoutLayoutNotesIdRoute
+  LayoutLayoutNotesCreateRoute: typeof LayoutLayoutNotesCreateRoute
+}
+
+const LayoutRouteChildren: LayoutRouteChildren = {
+  LayoutDocRoute: LayoutDocRoute,
+  LayoutQuizRoute: LayoutQuizRoute,
+  LayoutIndexRoute: LayoutIndexRoute,
+  LayoutLayoutNotesIdRoute: LayoutLayoutNotesIdRoute,
+  LayoutLayoutNotesCreateRoute: LayoutLayoutNotesCreateRoute,
+}
+
+const LayoutRouteWithChildren =
+  LayoutRoute._addFileChildren(LayoutRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  DocRoute: DocRoute,
-  QuizRoute: QuizRoute,
-  NotesIdRoute: NotesIdRoute,
-  NotesCreateRoute: NotesCreateRoute,
+  LayoutRoute: LayoutRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
