@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
+export type NoteType = 'flashcard' | 'recap';
+
 export type Note = {
   id: string;
+  type: NoteType;
   title: string;
   content: string;
   image?: string;
@@ -19,20 +22,22 @@ export function useNotes() {
     if (saved) setNotes(JSON.parse(saved));
   }, []);
 
-const addNote = (noteData: Omit<Note, 'id' | 'createdAt' | 'interval' | 'repetition' | 'easeFactor' | 'nextReview'>) => {
-  const newNote: Note = { 
-    ...noteData, 
-    id: crypto.randomUUID(), 
+const addNote = (noteData: Partial<Note>) => {
+  const newNote: Note = {
+    id: crypto.randomUUID(),
+    type: 'flashcard',
+    title: '',
+    content: '',
     createdAt: Date.now(),
     interval: 0,
     repetition: 0,
     easeFactor: 2.5,
-    nextReview: Date.now()
+    nextReview: Date.now(),
+    ...noteData,
   };
   
   const updated = [newNote, ...notes];
-  setNotes(updated);
-  localStorage.setItem('brain-cache-notes', JSON.stringify(updated));
+  saveAndSet(updated);
 };
 
   const updateNote = (id: string, sm2Data: Partial<Note>) => {

@@ -4,9 +4,12 @@ import Notes from "@/components/recal/notes";
 import { NotesSkeleton } from "@/components/recal/notes-skeleton"; // Import ici
 import { getNotes } from "@/hooks/useNotes";
 import { Suspense } from "react";
+import { Button } from "@/components/ui/button";
+import { Brain, CheckCircle2 } from "lucide-react";
 
 type NoteFilters = {
   query?: string;
+  type?: string;
 };
 
 export const Route = createFileRoute("/_layout/")({
@@ -14,20 +17,26 @@ export const Route = createFileRoute("/_layout/")({
   validateSearch: (search: Record<string, unknown>): NoteFilters => {
     return {
       query: (search.query as string) || undefined,
+      type: (search.type as string) || undefined,
     };
   },
 
-  loaderDeps: ({ search: { query } }) => ({ query }),
+  loaderDeps: ({ search: { query, type } }) => ({ query, type }),
 
-  loader: ({ deps: { query } }) => {
+  loader: ({ deps: { query, type } }) => {
     const allNotes = getNotes();
-    const filteredNotes = query ? allNotes.filter((n) =>
-          n.title.toLowerCase().includes(query.toLowerCase()),
-        )
-      : allNotes;
+    const filteredNotes = allNotes.filter((n) => {
+      const matchQuery = query
+        ? n.title.toLowerCase().includes(query.toLowerCase())
+        : true;
+
+      const currentNoteType = n.type || "flashcard";
+      const matchType = type ? currentNoteType === type : true;
+
+      return matchQuery && matchType;
+    });
 
     const notesPromise = Promise.resolve(filteredNotes);
-
     return {
       notesPromise: defer(notesPromise),
     };
@@ -36,15 +45,24 @@ export const Route = createFileRoute("/_layout/")({
 
 function App() {
   const { notesPromise } = Route.useLoaderData();
-  const { query } = Route.useSearch();
+  const { query, type } = Route.useSearch();
   const navigate = Route.useNavigate();
 
+  const handleTypeChange = (newType: string | undefined) => {
+    navigate({
+      search: (prev) => ({
+        ...prev,
+        type: newType,
+      }),
+    });
+  };
+
   return (
-    <div className="h-screen flex max-w-[1400px] flex-col mx-auto mt-[140px]">
+    <div className="h-screen flex max-w-[1400px] flex-col mx-auto pt-[140px]">
       <HeroSection />
-      <div className="px-8 mb-4">
+      <div className="px-8 my-4 flex items-center justify-between gap-4">
         <input
-          className="border p-2 rounded w-full bg-card mt-4"
+          className="border p-2 rounded w-full bg-card"
           placeholder="Filtrer les notes..."
           value={query || ""}
           onChange={(e) => {
@@ -56,6 +74,31 @@ function App() {
             });
           }}
         />
+        <div className="flex gap-2">
+          <Button
+            variant={!type ? "default" : "outline"}
+            size="sm"
+            onClick={() => handleTypeChange(undefined)}
+          >
+            Tout
+          </Button>
+          <Button
+            variant={type === "flashcard" ? "default" : "outline"}
+            size="sm"
+            onClick={() => handleTypeChange("flashcard")}
+            className="flex gap-2 items-center"
+          >
+            Flashcards
+          </Button>
+          <Button
+            variant={type === "recap" ? "default" : "outline"}
+            size="sm"
+            onClick={() => handleTypeChange("recap")}
+            className="flex gap-2 items-center"
+          >
+            Récaps
+          </Button>
+        </div>
       </div>
 
       <Suspense fallback={<NotesSkeleton />}>
