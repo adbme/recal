@@ -67,7 +67,6 @@ function NoteDetail() {
           </div>
 
           <div className="flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary">
-            <Brain className="mr-2 h-4 w-4" />
             Niveau de maîtrise :{" "}
             {note.repetition > 0 ? `Phase ${note.repetition}` : "Nouveau"}
           </div>
